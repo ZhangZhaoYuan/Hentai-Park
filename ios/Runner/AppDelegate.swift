@@ -284,7 +284,7 @@ private final class ParkPlatform: NSObject {
         result(false)
       }
     case "watchBarRegion":
-      result(attachBarRegion())
+      DispatchQueue.main.async { result(self.attachBarRegion()) }
     case "videoLevels":
       installVolumeControl()
       result(["brightness": Double(screen?.brightness ?? 0.5),
@@ -343,7 +343,7 @@ private final class ParkPlatform: NSObject {
   }
 
   /// 首次查询时挂上观察视图，之后布局变化（折叠、旋转、分屏）主动推送。
-  private func attachBarRegion() -> [String: Double]? {
+  @MainActor private func attachBarRegion() -> [String: Double]? {
     guard let view = viewController()?.viewIfLoaded else { return nil }
     if barView?.superview !== view {
       barView?.removeFromSuperview()

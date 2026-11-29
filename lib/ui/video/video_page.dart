@@ -22,6 +22,7 @@ import '../kit/adaptive_sheet.dart';
 import '../kit/components.dart';
 import '../kit/immersive.dart';
 import '../kit/tokens.dart';
+import '../detail/detail_download.dart';
 import '../nav.dart';
 import '../theme.dart';
 import '../voice/voice_audio_view.dart';
@@ -594,10 +595,11 @@ class _VideoPageState extends State<VideoPage>
               videoOrientations(mode),
             );
           }
+          // 真全屏：竖屏/横屏都隐藏全部系统栏，视频填满整屏，不保留底部导航栏。
           await PlatformBridge.applyVideoFullscreen(
             mode != VideoDisplayMode.inline,
             landscape: mode == VideoDisplayMode.landscape,
-            keepNavigationBar: mode == VideoDisplayMode.portrait,
+            keepNavigationBar: false,
           );
         })
         .catchError((Object _) {});
@@ -700,6 +702,13 @@ class _VideoPageState extends State<VideoPage>
                 color: Colors.white,
               )
             : null,
+        downloadAction: _session.isLive
+            ? null
+            : WorkDownloadButton(
+                item: widget.work.toItem(),
+                detail: _details,
+                color: Colors.white,
+              ),
         value: value.isBuffering
             ? value.copyWith(isPlaying: _session.wantsPlayback)
             : value,
@@ -878,6 +887,11 @@ class _VideoPageState extends State<VideoPage>
         actions: [
           TranslationControls(source: widget.work.source),
           if (_session.isLive) LiveRecordingButton(item: widget.work.toItem()),
+          if (!_session.isLive)
+            WorkDownloadButton(
+              item: widget.work.toItem(),
+              detail: _details,
+            ),
         ],
       ),
       body: SafeArea(

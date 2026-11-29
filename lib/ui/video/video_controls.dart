@@ -44,6 +44,7 @@ class VideoControls extends StatelessWidget {
     this.progress,
     this.live = false,
     this.recordingAction,
+    this.downloadAction,
     this.chatEnabled = false,
     this.onToggleChat,
     this.chatAreaLabel,
@@ -75,6 +76,9 @@ class VideoControls extends StatelessWidget {
   final Widget? progress;
   final bool live;
   final Widget? recordingAction;
+
+  /// Optional download entry shown in the top bar (both inline and fullscreen).
+  final Widget? downloadAction;
   final bool chatEnabled;
   final VoidCallback? onToggleChat;
   final String? chatAreaLabel;
@@ -173,6 +177,7 @@ class VideoControls extends StatelessWidget {
         );
         final headerActions = <Widget>[
           if (onToggleBackground != null) background(),
+          if (downloadAction != null) downloadAction!,
           if (onEpisodes != null)
             TextButton.icon(
               style: TextButton.styleFrom(
